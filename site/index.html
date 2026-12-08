@@ -110,6 +110,21 @@ h1 span { color: var(--copper); }
 .viewer .corner { position: absolute; top: 12px; left: 14px; font: 11px var(--mono); color: var(--ink-3); letter-spacing: .1em; text-transform: uppercase; }
 .viewer .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--mono); color: var(--ink-3); }
 
+@media (max-width: 720px) { .viewer { aspect-ratio: 1; } .viewer input[type=range] { width: 72px; } .viewer .hud { gap: 6px; } .viewer .hud label { padding: 6px 8px; } }
+/* case switch: the two shells the same board fits in */
+.viewer .cases { position: absolute; top: 10px; right: 10px; display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.viewer .cases button { font: 500 12px var(--mono); padding: 7px 12px; border: 0; cursor: pointer; background: rgba(13,15,14,.75); color: var(--ink-2); }
+.viewer .cases button[aria-pressed=true] { background: var(--copper); color: #1b1006; }
+.viewer .cases button:focus-visible { outline: 2px solid var(--copper-2); outline-offset: -2px; }
+
+/* Pebble */
+.pebble { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; }
+.pebble img { display: block; width: 100%; height: auto; }
+.pebble ul { margin: 0 0 20px; padding: 0; list-style: none; }
+.pebble li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
+.pebble li b { display: block; color: var(--ink); font-weight: 600; }
+@media (max-width: 900px) { .pebble { grid-template-columns: 1fr; } }
+
 /* sections */
 section { padding: 72px 0 8px; }
 .sh { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
@@ -179,8 +194,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
   <span class="logo">F1<b>GAME</b>STATION</span>
   <nav>
     <a href="#model" class="opt">Model</a>
-    <a href="#status">Status</a>
-    <a href="#hardware">Board</a>
+    <a href="#status" class="opt">Status</a>
+    <a href="#pebble">Pebble</a>
+    <a href="#hardware" class="opt">Board</a>
     <a href="#build" class="opt">Build</a>
     <a href="#gallery" class="opt">Gallery</a>
     <a href="https://github.com/kami4ka/F1GameStation-Handheld">GitHub ↗</a>
@@ -199,7 +215,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
         <div>Controls<b>13 buttons + L/R triggers</b></div>
         <div>Power<b>1S Li-ion · IP5306 · USB-C</b></div>
         <div>Board<b>176×70 mm · 4 layers</b></div>
-        <div>Case<b>186×80 mm · PETG</b></div>
+        <div>Case<b>Original or Pebble · PETG</b></div>
         <div>Cost<b>≈ $25 per unit</b></div>
         <div>Licence<b>CERN-OHL-S · GPL-2.0</b></div>
       </div>
@@ -210,7 +226,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
       </div>
     </div>
     <div class="viewer" id="viewer">
-      <div class="corner">f1gs.glb · drag to orbit</div>
+      <div class="corner">drag to orbit</div>
+      <div class="cases" role="group" aria-label="Case design">
+        <button type="button" data-case="pebble" aria-pressed="true">Pebble</button>
+        <button type="button" data-case="original" aria-pressed="false">Original</button>
+      </div>
       <div class="loading" id="loading">loading model…</div>
       <div class="hud">
         <label>explode <input type="range" id="explode" min="0" max="1" step="0.01" value="0"></label>
@@ -242,8 +262,28 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
     </div>
   </section>
 
+  <section id="pebble">
+    <div class="sh"><span class="n">02</span><h2>Pebble, the second case</h2><p>same board, same parts, better grip</p></div>
+    <div class="pebble">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="images/pebble-exploded.webp">
+        <img src="images/pebble-explode.webp" alt="The Pebble case coming apart into buttons, front shell, LCD, board, battery, back shell and screws, then turning to show its rear grips" width="840" height="560" loading="lazy">
+      </picture>
+      <div>
+        <ul>
+          <li><b>Rear grips</b>Two ribbed horns on the back shell fill your palms.</li>
+          <li><b>Two-tone by design</b>White front, black back. The legends and screen surround are inlaid, so they can't rub off.</li>
+          <li><b>Separate D-pad keys</b>Four PSP-style keys, each on its own switch.</li>
+          <li><b>Braced board</b>Ribs on the side walls hold the PCB edges, so it doesn't flex under the buttons.</li>
+          <li><b>Drop-in</b>Takes the same board, LCD and battery as the original case.</li>
+        </ul>
+        <a class="btn primary" href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure/pebble">Print the Pebble</a>
+      </div>
+    </div>
+  </section>
+
   <section id="hardware">
-    <div class="sh"><span class="n">02</span><h2>The board, live</h2><p>KiCad sources rendered by KiCanvas</p></div>
+    <div class="sh"><span class="n">03</span><h2>The board, live</h2><p>KiCad sources rendered by KiCanvas</p></div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-src="pcb">PCB</button>
       <button role="tab" aria-selected="false" data-src="sch">Schematic</button>
@@ -252,39 +292,41 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
   </section>
 
   <section id="build">
-    <div class="sh"><span class="n">03</span><h2>Make one</h2><p>full guide in docs/BUILD.md</p></div>
+    <div class="sh"><span class="n">04</span><h2>Make one</h2><p>full guide in docs/BUILD.md</p></div>
     <div class="steps">
       <div class="step"><h3>Order the board</h3><p>Upload the Gerber zip, BOM and positions to JLCPCB. 4 layers, JLC04161H-7628.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/hardware/production">hardware/production →</a></div>
       <div class="step"><h3>Finish assembly</h3><p>Fit the SoC and the hand-placed parts, then the LCD, battery and speaker.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/blob/main/docs/BUILD.md#2-assemble-the-board">assembly notes →</a></div>
       <div class="step"><h3>Flash the card</h3><p>Build the kernel, menu and launcher in Docker and write the card image to microSD.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/firmware">firmware →</a></div>
-      <div class="step"><h3>Print the case</h3><p>Shells, triggers and caps in PETG; labelled caps print in two colours.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure">enclosure →</a></div>
+      <div class="step"><h3>Print the case</h3><p>Pick a case, Pebble or the original, and print it in PETG. Both have ready two-colour plates.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure">enclosure →</a></div>
       <div class="step"><h3>Close it up</h3><p>Heat-set inserts, filament trigger pins, four M2 screws.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/blob/main/docs/BUILD.md#5-final-assembly">final assembly →</a></div>
     </div>
   </section>
 
   <section id="files">
-    <div class="sh"><span class="n">04</span><h2>Files</h2><p>everything needed to reproduce it</p></div>
+    <div class="sh"><span class="n">05</span><h2>Files</h2><p>everything needed to reproduce it</p></div>
     <div class="tw"><table>
       <tr><th>What</th><th>Where</th><th>Format</th></tr>
       <tr><td>Schematic and PCB</td><td><code>hardware/kicad/</code></td><td>KiCad 10</td></tr>
       <tr><td>Fab package</td><td><code>hardware/production/</code></td><td>Gerber zip, BOM (LCSC), positions, schematic PDF, iBOM</td></tr>
       <tr><td>Board 3D model</td><td><code>hardware/3d/</code></td><td>STEP</td></tr>
-      <tr><td>Print-ready case</td><td><code>enclosure/print/</code></td><td>STL, 3MF, two-colour cap plate</td></tr>
-      <tr><td>Editable case</td><td><code>enclosure/source/</code></td><td>Fusion .f3d, STEP, parametric Python</td></tr>
+      <tr><td>Pebble case</td><td><code>enclosure/pebble/</code></td><td>two-colour 3MF plates, STL, parametric Python</td></tr>
+      <tr><td>Original case, print-ready</td><td><code>enclosure/print/</code></td><td>STL, 3MF, two-colour cap plate</td></tr>
+      <tr><td>Original case, editable</td><td><code>enclosure/source/</code></td><td>Fusion .f3d, STEP, parametric Python</td></tr>
       <tr><td>Kernel, menu, launcher</td><td><code>firmware/</code></td><td>patches + Docker build</td></tr>
       <tr><td>Emulator</td><td><code>firmware/emulator/</code></td><td>QEMU board model</td></tr>
           </table></div>
   </section>
 
   <section id="gallery">
-    <div class="sh"><span class="n">05</span><h2>Gallery</h2><p>Rev 1 hardware and the launcher</p></div>
+    <div class="sh"><span class="n">06</span><h2>Gallery</h2><p>Rev 1 hardware and the launcher</p></div>
     <div class="gallery">
       <figure><img src="images/hero-two-builds.jpg" alt="Black and white builds running the launcher" loading="lazy"><figcaption>Two Rev 1 builds, black and white PETG</figcaption></figure>
       <figure><img src="images/white-build.jpg" alt="White build" loading="lazy"><figcaption>White build, UART leads still attached</figcaption></figure>
       <figure><img src="images/board-test-pattern.jpg" alt="Board with LCD test pattern" loading="lazy"><figcaption>Bring-up: LCD test pattern over FEL</figcaption></figure>
       <figure><img src="images/launcher-shelf.png" alt="Cover-flow launcher" loading="lazy"><figcaption>Cover-flow launcher (emulator, test art)</figcaption></figure>
       <figure><img src="images/launcher-menu.png" alt="Launcher quick menu" loading="lazy"><figcaption>Quick menu: screen modes, volume, brightness</figcaption></figure>
-      <figure><img src="images/enclosure-iso.png" alt="Enclosure render" loading="lazy"><figcaption>Enclosure, Fusion render</figcaption></figure>
+      <figure><img src="images/pebble-hero.webp" alt="Pebble case render" loading="lazy"><figcaption>Pebble case, render</figcaption></figure>
+      <figure><img src="images/enclosure-iso.png" alt="Original case render" loading="lazy"><figcaption>Original case, Fusion render</figcaption></figure>
     </div>
   </section>
 </main>
@@ -341,7 +383,7 @@ const key = new THREE.DirectionalLight(0xffe2c4, 2.6); key.position.set(0.2, 0.4
 const rim = new THREE.DirectionalLight(0x9fd8c0, 0.8); rim.position.set(-0.3, -0.1, -0.3); scene.add(rim);
 
 const camera = new THREE.PerspectiveCamera(30, 4 / 3, 0.005, 5);
-camera.position.set(0.1, 0.19, 0.27);
+camera.position.set(-0.09, 0.23, 0.31);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.minDistance = 0.08; controls.maxDistance = 1.2;
 controls.autoRotate = true; controls.autoRotateSpeed = 0.8;
@@ -352,44 +394,54 @@ function resize() {
 }
 new ResizeObserver(resize).observe(box); resize();
 
-const caseNodes = [];
-// three.js turns spaces in node names into underscores
-const raw = await fetch('models/explode.json').then(r => r.json()).catch(() => ({}));
-const offsets = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k.replace(/\s/g, '_'), v]));
-new GLTFLoader().load('models/f1gs.glb?v=2', gltf => {
-  const root = gltf.scene;
-  root.traverse(o => {
+// Two cases share one board: f1gs.glb has the board and the original case, pebble.glb the Pebble case only.
+const cases = { original: [], pebble: [] };
+let current = 'pebble';
+const ui = id => document.getElementById(id);
+// three.js turns spaces in node names into underscores; an offset is metres along y, or [x, y, z]
+async function offsetsFrom(url) {
+  const raw = await fetch(url).then(r => r.json()).catch(() => ({}));
+  return Object.fromEntries(Object.entries(raw).map(([k, v]) => [k.replace(/\s/g, '_'), Array.isArray(v) ? v : [0, v, 0]]));
+}
+
+function prepare(o) {
+  // f1gs.glb carries no normals: split shared vertices so edges stay sharp, then derive them
+  if (!o.geometry.attributes.normal) {
+    o.geometry = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+    o.geometry.computeVertexNormals();
+  }
+  // vertex colours are stored as sRGB bytes; three.js expects linear values
+  const col = o.geometry.attributes.color;
+  if (col) {
+    const lin = new Float32Array(col.count * 3), c = new THREE.Color();
+    for (let i = 0; i < col.count; i++) {
+      c.setRGB(col.getX(i), col.getY(i), col.getZ(i), THREE.SRGBColorSpace);
+      lin[3 * i] = c.r; lin[3 * i + 1] = c.g; lin[3 * i + 2] = c.b;
+    }
+    o.geometry.setAttribute('color', new THREE.BufferAttribute(lin, 3));
+  }
+}
+
+async function loadModel(url, offsetsUrl, which) {
+  const [gltf, offsets] = await Promise.all([new GLTFLoader().loadAsync(url), offsetsFrom(offsetsUrl)]);
+  gltf.scene.traverse(o => {
     if (!o.isMesh) return;
-    // the GLB carries no normals: split shared vertices so edges stay sharp, then derive them
-    if (!o.geometry.attributes.normal) {
-      o.geometry = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
-      o.geometry.computeVertexNormals();
-    }
-    // vertex colours are stored as sRGB bytes; three.js expects linear values
-    const col = o.geometry.attributes.color;
-    if (col && !col.userData?.linear) {
-      const lin = new Float32Array(col.count * 3), c = new THREE.Color();
-      for (let i = 0; i < col.count; i++) {
-        c.setRGB(col.getX(i), col.getY(i), col.getZ(i), THREE.SRGBColorSpace);
-        lin[3 * i] = c.r; lin[3 * i + 1] = c.g; lin[3 * i + 2] = c.b;
-      }
-      o.geometry.setAttribute('color', new THREE.BufferAttribute(lin, 3));
-      o.geometry.attributes.color.userData = { linear: true };
-    }
-    const m = o.material;
+    prepare(o);
     if (o.name === 'PCBA' || o.parent?.name === 'PCBA') {
       o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .15 });
     } else {
-      o.material = new THREE.MeshStandardMaterial({ color: m.color ?? 0x2a2c30, roughness: .7, metalness: 0, vertexColors: !!o.geometry.attributes.color });
-      const name = offsets[o.name] !== undefined ? o.name : o.parent?.name;
-      caseNodes.push({ obj: o, base: o.position.y, d: offsets[name] ?? 0 });
+      o.material = new THREE.MeshStandardMaterial({ roughness: which === 'pebble' ? .5 : .7, metalness: 0, vertexColors: !!o.geometry.attributes.color });
+      cases[which].push({ obj: o, base: o.position.clone(), d: offsets[o.name] ?? offsets[o.parent?.name] ?? [0, 0, 0] });
     }
   });
-  scene.add(root);
-  addScreen();
-  document.getElementById('loading').remove();
-  setExplode(+document.getElementById('explode').value);
-}, undefined, () => { document.getElementById('loading').textContent = 'model failed to load'; });
+  scene.add(gltf.scene);
+  refresh();
+}
+
+Promise.all([
+  loadModel('models/f1gs.glb?v=2', 'models/explode.json', 'original').then(addScreen),
+  loadModel('models/pebble.glb?v=1', 'models/pebble-explode.json', 'pebble'),
+]).then(() => ui('loading').remove(), () => { ui('loading').textContent = 'model failed to load'; });
 
 // The LCD isn't in the board model: add the module (106 x 67 x 3 mm, 1 mm above the PCB,
 // block-out position) and its active area (99 x 56 mm) showing the launcher.
@@ -409,9 +461,20 @@ function addScreen() {
   scene.add(module, glass);
 }
 
-function setExplode(t) { for (const n of caseNodes) n.obj.position.y = n.base + n.d * t; }
-document.getElementById('explode').addEventListener('input', e => setExplode(+e.target.value));
-document.getElementById('showCase').addEventListener('change', e => caseNodes.forEach(n => n.obj.visible = e.target.checked));
+function refresh() {
+  const t = +ui('explode').value, show = ui('showCase').checked;
+  for (const [which, nodes] of Object.entries(cases)) for (const n of nodes) {
+    n.obj.visible = show && which === current;
+    n.obj.position.set(n.base.x + n.d[0] * t, n.base.y + n.d[1] * t, n.base.z + n.d[2] * t);
+  }
+}
+ui('explode').addEventListener('input', refresh);
+ui('showCase').addEventListener('change', refresh);
+document.querySelectorAll('.cases button').forEach(b => b.addEventListener('click', () => {
+  current = b.dataset.case;
+  document.querySelectorAll('.cases button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  refresh();
+}));
 document.getElementById('spin').addEventListener('change', e => controls.autoRotate = e.target.checked);
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { controls.autoRotate = false; document.getElementById('spin').checked = false; }
 

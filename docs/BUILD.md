@@ -47,7 +47,7 @@ Not on the BOM, buy separately:
 | --- | --- |
 | LCD | 4.3" 480×272 RGB panel, 40-pin 0.5 mm FPC, FPC043CS4001 pinout (106 × 67 mm module) |
 | Battery | 1S Li-ion **606090** (6 × 60 × 90 mm), with a protection board, and a JST PH 2.0 two-pin pigtail. **Check polarity: J1 pin 1 is +BATT.** |
-| Screws | 4 × M2 × 12 mm, cap or pan head |
+| Screws | 4 × M2 × 12 mm, cap or pan head (M2 × 14 for the Pebble case) |
 | Inserts | 4 × M2 × 3 mm heat-set inserts (OD ~3.2 mm) |
 | Trigger pins | 2 × 14.5 mm pieces of 1.75 mm filament |
 | Tape | double-sided tape for the LCD |
@@ -93,6 +93,10 @@ Only use games you own or that are free to share.
 
 ## 4. Print the case
 
+There are two cases for the same board. **Pebble** has rear grips and prints as three ready two-colour
+plates: its files, print settings and screw length are in
+[enclosure/pebble](../enclosure/pebble/README.md). The rest of this section is about the **original** case.
+
 All parts are in [`enclosure/print`](../enclosure/print), as STL and as 3MF. PETG is recommended
 for everything (the triggers need it for their printed leaf springs). 0.4 mm nozzle, 0.2 mm layers.
 
@@ -121,6 +125,8 @@ rebuild both documents from scratch inside Fusion, see [enclosure/README.md](../
 
 ## 5. Final assembly
 
+The steps are the same for both cases.
+
 1. Press the four M2 heat-set inserts into the front-shell bosses with a soldering iron at about
    220 °C, keeping them square.
 2. Stick the LCD into the front-shell window with thin double-sided tape, FPC towards the top edge.
@@ -129,7 +135,7 @@ rebuild both documents from scratch inside Fusion, see [enclosure/README.md](../
    lands on its pad. Push a 14.5 mm piece of 1.75 mm filament through the trigger into the socket.
 5. Lower the board onto the bosses, buttons down, feeding the LCD FPC through the slot into J2.
 6. Put the battery in the back shell's bay, plug it into J1, and close the back shell.
-7. Drive the four M2 × 12 screws from the back into the inserts. Snug is enough.
+7. Drive the four M2 screws from the back into the inserts. Snug is enough.
 
 ## 6. First boot
 

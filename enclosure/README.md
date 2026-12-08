@@ -1,8 +1,13 @@
 # Enclosure
 
-PSP-style case, 186 × 80 mm, printed in PETG. Designed in Autodesk Fusion.
+Two cases fit the same board: the original one, described here, and the newer **[Pebble](pebble/README.md)**
+with rear grips.
 
-## print/
+## Original case
+
+PSP-style, 186 × 80 mm, printed in PETG. Designed in Autodesk Fusion.
+
+### print/
 
 Ready-to-print parts, as STL and 3MF, in assembly orientation unless named `_print`.
 
@@ -18,7 +23,7 @@ Ready-to-print parts, as STL and 3MF, in assembly orientation unless named `_pri
 
 Print settings and orientation are in the [build guide](../docs/BUILD.md#4-print-the-case).
 
-## source/
+### source/
 
 | File | What |
 | --- | --- |

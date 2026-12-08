@@ -14,7 +14,10 @@ usage:
       --include-soldermask --include-pads -o /tmp/pcba.glb hardware/kicad/F1GameStation.kicad_pcb
   python3 site/tools/build_models.py /tmp/pcba.glb
 
-Needs trimesh and numpy. The KiCad GLB is in metres, Y-up, with the board
+  python3 site/tools/build_models.py --pebble    (no board needed)
+
+--pebble writes site/models/pebble.glb and pebble-explode.json: the Pebble case parts only, the viewer
+puts them around the board from f1gs.glb. Needs trimesh, numpy, scipy, networkx and, for --pebble, manifold3d. The KiCad GLB is in metres, Y-up, with the board
 front facing +Y and the board top at Y = 0, which is also where the
 enclosure puts the PCB top (Z = 0).
 """
@@ -96,7 +99,37 @@ def pcba(path):
     return board
 
 
+def pebble():
+    """Pebble case: simplified for the web, smooth normals split at 30 degrees"""
+    import json
+    import manifold3d as mf
+    src = os.path.join(ROOT, 'enclosure', 'pebble', 'print', 'stl')
+    white, black = [196, 196, 192, 255], [24, 25, 28, 255]
+    scene, offsets = trimesh.Scene(), {}
+    for f in sorted(os.listdir(src)):
+        n = f[:-4]
+        m = trimesh.load(os.path.join(src, f))
+        k = mf.Manifold(mf.Mesh(vert_properties=np.asarray(m.vertices, np.float32), tri_verts=np.asarray(m.faces, np.uint32)))
+        k = k.simplify(0.04 if 'shell' in n else 0.02).to_mesh()
+        m = trimesh.Trimesh(k.vert_properties[:, :3], k.tri_verts, process=True)
+        m = trimesh.graph.smooth_shade(m, angle=np.radians(30))
+        m.apply_transform(TO_GLTF)
+        m.visual = trimesh.visual.ColorVisuals(m, vertex_colors=white if n in ('Front_shell', 'Back_inlay') else black)
+        scene.add_geometry(m, node_name=n, geom_name=n)
+        # glTF metres: x right, y towards the user, z down the screen
+        offsets[n] = ([0, .030, 0] if n.startswith('Front') else [0, -.036, 0] if n.startswith('Back') else
+                      [-.018, .025, -.010] if n == 'L_trigger' else [.018, .025, -.010] if n == 'R_trigger' else
+                      [.022, .018, 0] if n == 'Power_button' else [0, .046, 0])
+    out = os.path.join(OUT, 'pebble.glb')
+    scene.export(out, include_normals=True)
+    with open(os.path.join(OUT, 'pebble-explode.json'), 'w') as f:
+        json.dump(offsets, f, indent=1)
+    print(out, os.path.getsize(out) // 1024, 'KiB')
+
+
 def main():
+    if sys.argv[1:] == ['--pebble']:
+        return pebble()
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     os.makedirs(OUT, exist_ok=True)

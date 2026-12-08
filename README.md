@@ -33,9 +33,28 @@
 > plays games. It is still a first revision with [known issues](#known-issues), so expect some hand work
 > while building one.
 
+## Two cases, one board
+
 <p align="center">
-  <a href="https://kami4ka.github.io/F1GameStation-Handheld/"><img src="docs/images/explode.gif" alt="Exploded view: caps, front shell, board with LCD, back shell" width="720"></a>
+  <a href="https://kami4ka.github.io/F1GameStation-Handheld/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pebble-explode-dark.gif">
+    <img src="docs/images/pebble-explode-light.gif" alt="The Pebble case coming apart into buttons, front shell, LCD, board, battery, back shell and screws, closing again and turning to show its rear grips" width="720">
+  </picture></a>
 </p>
+
+**New: [Pebble](enclosure/pebble/README.md).** Rear grips, a two-tone body with inlaid legends, PSP-style
+D-pad keys and ribs that brace the board under the buttons. It takes the same board, LCD and battery, so
+you can pick either case or move a finished console across.
+
+| | [Pebble](enclosure/pebble/README.md) | [Original](enclosure/README.md) |
+| --- | --- | --- |
+| | <img src="docs/images/pebble-back.webp" alt="Pebble, back view with grips" width="400"> | <a href="https://kami4ka.github.io/F1GameStation-Handheld/"><img src="docs/images/explode.gif" alt="Exploded view of the original case" width="400"></a> |
+| **Shape** | 186 × 85 mm, soft edges, rear grips | 186 × 80 mm, slim and flat |
+| **Print** | three ready two-colour plates | STL and 3MF, optional two-colour caps |
+| **Design files** | parametric Python | Autodesk Fusion, STEP |
+| **Status** | new, fit-checked against the board model | printed and in use, see the photos |
+
+Turn both around and take them apart in the [3D viewer](https://kami4ka.github.io/F1GameStation-Handheld/).
 
 ## What it is
 
@@ -48,7 +67,7 @@
 | **Audio** | SoC codec, NS4150B amplifier, on-board speaker |
 | **Storage** | microSD (boot and games), optional 16 MB SPI flash |
 | **Board** | 176 × 70 mm, 4 layers (JLC04161H-7628), JLCPCB assembly |
-| **Case** | 186 × 80 mm, FDM-printed in PETG, M2 heat-set inserts |
+| **Case** | [two designs](#two-cases-one-board), FDM-printed in PETG, M2 heat-set inserts |
 | **Cost** | about $25 per unit (board share, parts, LCD, battery, filament) |
 | **Firmware** | MiyooCFW 2.0 with a 480×272 kernel driver, a 480×272 gmenu2x and a cover-flow launcher |
 
@@ -57,8 +76,9 @@
 ```
 hardware/       KiCad 10 project, fab package (Gerbers, BOM with LCSC numbers,
                 positions, schematic PDF, interactive BOM), PCBA STEP
-enclosure/      print/   STL and 3MF files, two-colour labelled caps for Bambu printers
-                source/  Fusion 360 archives (.f3d), STEP, parametric Fusion scripts
+enclosure/      pebble/  the Pebble case: two-colour plates, STL, parametric Python source
+                print/   original case: STL and 3MF files, two-colour labelled caps for Bambu printers
+                source/  original case: Fusion 360 archives (.f3d), STEP, parametric Fusion scripts
 firmware/       miyoocfw/  kernel patches, device tree, SD card scripts, Docker build
                 launcher/  the cover-flow game launcher
                 emulator/  a QEMU model of the handheld for development without hardware
@@ -73,8 +93,8 @@ The [build guide](docs/BUILD.md) walks through it step by step:
 1. **Order the board** from JLCPCB with the files in [`hardware/production`](hardware/production).
 2. **Finish the assembly**: the SoC and DC-DC are supplied by you, then the LCD, battery and speaker.
 3. **Build the firmware** from source and flash it to a microSD card ([firmware/README.md](firmware/README.md)).
-4. **Print the case** from [`enclosure/print`](enclosure/print).
-5. **Close it up** with four M2 heat-set inserts, two filament pins and four M2 × 12 screws.
+4. **Print a case**: [Pebble](enclosure/pebble/README.md) or the [original](enclosure/print).
+5. **Close it up** with four M2 heat-set inserts, two filament pins and four M2 screws.
 
 No hardware yet? The [emulator](firmware/emulator/README.md) boots the same SD card image on a Mac.
 
@@ -107,7 +127,8 @@ No hardware yet? The [emulator](firmware/emulator/README.md) boots the same SD c
   <img src="docs/images/white-build.jpg" width="49%" alt="White build">
   <img src="docs/images/board-test-pattern.jpg" width="49%" alt="Rev 1 board showing the LCD test pattern">
   <img src="docs/images/launcher-shelf.png" width="49%" alt="Cover-flow launcher">
-  <img src="docs/images/enclosure-iso.png" width="49%" alt="Enclosure render">
+  <img src="docs/images/pebble-hero.webp" width="49%" alt="Pebble case render">
+  <img src="docs/images/enclosure-iso.png" width="49%" alt="Original case render">
   <img src="docs/images/pcba-battery.png" width="49%" alt="PCBA with battery">
 </p>
 

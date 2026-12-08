@@ -33,9 +33,28 @@
 > запускаються. Це все ж перша ревізія з [відомими недоліками](#відомі-недоліки), тож під час збирання
 > доведеться трохи попрацювати руками.
 
+## Два корпуси, одна плата
+
 <p align="center">
-  <a href="https://kami4ka.github.io/F1GameStation-Handheld/"><img src="docs/images/explode.gif" alt="Розібраний вигляд: кнопки, передня частина корпусу, плата з екраном, задня частина" width="720"></a>
+  <a href="https://kami4ka.github.io/F1GameStation-Handheld/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pebble-explode-dark.gif">
+    <img src="docs/images/pebble-explode-light.gif" alt="Корпус Pebble розбирається на кнопки, передню частину, екран, плату, батарею, задню частину й гвинти, збирається назад і повертається, показуючи задні виступи для рук" width="720">
+  </picture></a>
 </p>
+
+**Новинка: [Pebble](enclosure/pebble/README.md).** Виступи для рук ззаду, двоколірний корпус із
+вплавленими написами, клавіші хрестовини як у PSP і ребра, що підпирають плату під кнопками. Плата, екран
+і батарея ті самі, тож можна обрати будь-який корпус або перенести готову консоль з одного в інший.
+
+| | [Pebble](enclosure/pebble/README.md) | [Оригінальний](enclosure/README.md) |
+| --- | --- | --- |
+| | <img src="docs/images/pebble-back.webp" alt="Pebble ззаду, видно виступи для рук" width="400"> | <a href="https://kami4ka.github.io/F1GameStation-Handheld/"><img src="docs/images/explode.gif" alt="Розібраний вигляд оригінального корпусу" width="400"></a> |
+| **Форма** | 186 × 85 мм, м'які краї, виступи для рук | 186 × 80 мм, тонкий і плаский |
+| **Друк** | три готові двоколірні пластини | STL і 3MF, за бажання двоколірні кнопки |
+| **Вихідні файли** | параметричний Python | Autodesk Fusion, STEP |
+| **Стан** | новий, посадку перевірено на моделі плати | надрукований і працює, див. фото |
+
+Обидва можна покрутити й розібрати в [3D-переглядачі](https://kami4ka.github.io/F1GameStation-Handheld/).
 
 ## Що це
 
@@ -48,7 +67,7 @@
 | **Звук** | кодек SoC, підсилювач NS4150B, динамік на платі |
 | **Пам'ять** | microSD (система й ігри), опційно SPI flash 16 МБ |
 | **Плата** | 176 × 70 мм, 4 шари (JLC04161H-7628), монтаж на JLCPCB |
-| **Корпус** | 186 × 80 мм, друк FDM з PETG, різьбові вставки M2 |
+| **Корпус** | [два варіанти](#два-корпуси-одна-плата), друк FDM з PETG, різьбові вставки M2 |
 | **Вартість** | близько $25 за штуку (частка плати, компоненти, екран, батарея, філамент) |
 | **Прошивка** | MiyooCFW 2.0 з драйвером екрана 480×272, gmenu2x під 480×272 і лаунчером cover-flow |
 
@@ -57,8 +76,9 @@
 ```
 hardware/       проєкт KiCad 10, файли для виробництва (Gerber, BOM з номерами LCSC,
                 координати, схема в PDF, інтерактивний BOM), STEP зібраної плати
-enclosure/      print/   STL і 3MF, двоколірні ковпачки кнопок з написами для принтерів Bambu
-                source/  архіви Fusion 360 (.f3d), STEP, параметричні скрипти Fusion
+enclosure/      pebble/  корпус Pebble: двоколірні пластини, STL, параметричний код на Python
+                print/   оригінальний корпус: STL і 3MF, двоколірні ковпачки кнопок з написами для принтерів Bambu
+                source/  оригінальний корпус: архіви Fusion 360 (.f3d), STEP, параметричні скрипти Fusion
 firmware/       miyoocfw/  патчі ядра, device tree, скрипти SD-картки, збирання в Docker
                 launcher/  лаунчер ігор cover-flow
                 emulator/  модель консолі в QEMU для розробки без заліза
@@ -73,8 +93,8 @@ site/           сайт проєкту (3D переглядач, KiCanvas) дл
 1. **Замовте плату** на JLCPCB з файлами з [`hardware/production`](hardware/production).
 2. **Допаяйте плату**: SoC і DC-DC ставите самі, потім екран, батарею й динамік.
 3. **Зберіть прошивку** з вихідних кодів і запишіть її на microSD ([firmware/README.md](firmware/README.md)).
-4. **Надрукуйте корпус** з [`enclosure/print`](enclosure/print).
-5. **Зберіть усе разом**: чотири вставки M2, два штифти з філаменту й чотири гвинти M2 × 12.
+4. **Надрукуйте корпус**: [Pebble](enclosure/pebble/README.md) або [оригінальний](enclosure/print).
+5. **Зберіть усе разом**: чотири вставки M2, два штифти з філаменту й чотири гвинти M2.
 
 Ще немає заліза? [Емулятор](firmware/emulator/README.md) запускає той самий образ SD-картки на Mac.
 
@@ -107,7 +127,8 @@ site/           сайт проєкту (3D переглядач, KiCanvas) дл
   <img src="docs/images/white-build.jpg" width="49%" alt="Біла збірка">
   <img src="docs/images/board-test-pattern.jpg" width="49%" alt="Плата Rev 1 з тестовим зображенням на екрані">
   <img src="docs/images/launcher-shelf.png" width="49%" alt="Лаунчер cover-flow">
-  <img src="docs/images/enclosure-iso.png" width="49%" alt="Рендер корпусу">
+  <img src="docs/images/pebble-hero.webp" width="49%" alt="Рендер корпусу Pebble">
+  <img src="docs/images/enclosure-iso.png" width="49%" alt="Рендер оригінального корпусу">
   <img src="docs/images/pcba-battery.png" width="49%" alt="Плата з батареєю">
 </p>
 

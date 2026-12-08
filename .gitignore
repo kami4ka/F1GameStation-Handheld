@@ -6,3 +6,4 @@ fp-info-cache
 _site/
 *.img
 *.img.xz
+enclosure/pebble/build/
