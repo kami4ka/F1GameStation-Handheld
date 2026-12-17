@@ -14,10 +14,10 @@ usage:
       --include-soldermask --include-pads -o /tmp/pcba.glb hardware/kicad/F1GameStation.kicad_pcb
   python3 site/tools/build_models.py /tmp/pcba.glb
 
-  python3 site/tools/build_models.py --pebble    (no board needed)
+  python3 site/tools/build_models.py --case pebble     (or --case pill; no board needed)
 
---pebble writes site/models/pebble.glb and pebble-explode.json: the Pebble case parts only, the viewer
-puts them around the board from f1gs.glb. Needs trimesh, numpy, scipy, networkx and, for --pebble, manifold3d. The KiCad GLB is in metres, Y-up, with the board
+--case writes site/models/<case>.glb and <case>-explode.json: that case's parts only, the viewer puts
+them around the board from f1gs.glb. Needs trimesh, numpy, scipy, networkx and, for --case, manifold3d (3.x). The KiCad GLB is in metres, Y-up, with the board
 front facing +Y and the board top at Y = 0, which is also where the
 enclosure puts the PCB top (Z = 0).
 """
@@ -99,12 +99,24 @@ def pcba(path):
     return board
 
 
-def pebble():
-    """Pebble case: simplified for the web, smooth normals split at 30 degrees"""
+# shell colours (sRGB bytes) and exploded offsets (glTF metres: x right, y towards the user, z down the screen)
+WHITE, BLACK, SILVER = [196, 196, 192, 255], [24, 25, 28, 255], [158, 161, 168, 255]
+CASES = {
+    'pebble': dict(colour=lambda n: WHITE if n in ('Front_shell', 'Back_inlay') else BLACK,
+                   trigger=([-.018, .025, -.010], [.018, .025, -.010])),
+    'pill': dict(colour=lambda n: SILVER if n in ('Front_band', 'Back_band', 'Front_inlay', 'Back_inlay',
+                                                  'L_trigger', 'R_trigger') else BLACK,
+                 trigger=([-.014, .025, -.016], [.014, .025, -.016])),
+}
+
+
+def printed_case(name):
+    """a printable case (enclosure/<name>/print/stl): simplified for the web, smooth normals split at 30
+    degrees, written as site/models/<name>.glb plus <name>-explode.json; the viewer puts it round the board"""
     import json
     import manifold3d as mf
-    src = os.path.join(ROOT, 'enclosure', 'pebble', 'print', 'stl')
-    white, black = [196, 196, 192, 255], [24, 25, 28, 255]
+    src = os.path.join(ROOT, 'enclosure', name, 'print', 'stl')
+    case = CASES[name]
     scene, offsets = trimesh.Scene(), {}
     for f in sorted(os.listdir(src)):
         n = f[:-4]
@@ -114,22 +126,21 @@ def pebble():
         m = trimesh.Trimesh(k.vert_properties[:, :3], k.tri_verts, process=True)
         m = trimesh.graph.smooth_shade(m, angle=np.radians(30))
         m.apply_transform(TO_GLTF)
-        m.visual = trimesh.visual.ColorVisuals(m, vertex_colors=white if n in ('Front_shell', 'Back_inlay') else black)
+        m.visual = trimesh.visual.ColorVisuals(m, vertex_colors=case['colour'](n))
         scene.add_geometry(m, node_name=n, geom_name=n)
-        # glTF metres: x right, y towards the user, z down the screen
         offsets[n] = ([0, .030, 0] if n.startswith('Front') else [0, -.036, 0] if n.startswith('Back') else
-                      [-.018, .025, -.010] if n == 'L_trigger' else [.018, .025, -.010] if n == 'R_trigger' else
+                      case['trigger'][0] if n == 'L_trigger' else case['trigger'][1] if n == 'R_trigger' else
                       [.022, .018, 0] if n == 'Power_button' else [0, .046, 0])
-    out = os.path.join(OUT, 'pebble.glb')
+    out = os.path.join(OUT, name + '.glb')
     scene.export(out, include_normals=True)
-    with open(os.path.join(OUT, 'pebble-explode.json'), 'w') as f:
+    with open(os.path.join(OUT, name + '-explode.json'), 'w') as f:
         json.dump(offsets, f, indent=1)
     print(out, os.path.getsize(out) // 1024, 'KiB')
 
 
 def main():
-    if sys.argv[1:] == ['--pebble']:
-        return pebble()
+    if len(sys.argv) == 3 and sys.argv[1] == '--case':
+        return printed_case(sys.argv[2])
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     os.makedirs(OUT, exist_ok=True)

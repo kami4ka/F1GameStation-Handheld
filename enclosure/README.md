@@ -1,7 +1,7 @@
 # Enclosure
 
-Two cases fit the same board: the original one, described here, and the newer **[Pebble](pebble/README.md)**
-with rear grips.
+Three cases fit the same board: the original one, described here, the **[Pebble](pebble/README.md)** with
+rear grips and the PSP-style **[Pill](pill/README.md)** with a silver band.
 
 ## Original case
 

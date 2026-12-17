@@ -125,6 +125,11 @@ h1 span { color: var(--copper); }
 .pebble li b { display: block; color: var(--ink); font-weight: 600; }
 @media (max-width: 900px) { .pebble { grid-template-columns: 1fr; } }
 
+.pebble + .pebble { margin-top: 48px; }
+.case-name { font: 700 26px var(--display); margin: 0 0 8px; }
+.case-name small { font: 500 12px var(--mono); color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; margin-left: 10px; }
+.cases-note { margin: 36px 0 0; color: var(--ink-3); font-size: 14px; max-width: 70ch; }
+
 /* sections */
 section { padding: 72px 0 8px; }
 .sh { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
@@ -195,7 +200,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
   <nav>
     <a href="#model" class="opt">Model</a>
     <a href="#status" class="opt">Status</a>
-    <a href="#pebble">Pebble</a>
+    <a href="#cases">Cases</a>
     <a href="#hardware" class="opt">Board</a>
     <a href="#build" class="opt">Build</a>
     <a href="#gallery" class="opt">Gallery</a>
@@ -215,7 +220,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
         <div>Controls<b>13 buttons + L/R triggers</b></div>
         <div>Power<b>1S Li-ion · IP5306 · USB-C</b></div>
         <div>Board<b>176×70 mm · 4 layers</b></div>
-        <div>Case<b>Original or Pebble · PETG</b></div>
+        <div>Case<b>Pill, Pebble or original · PETG</b></div>
         <div>Cost<b>≈ $25 per unit</b></div>
         <div>Licence<b>CERN-OHL-S · GPL-2.0</b></div>
       </div>
@@ -228,7 +233,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
     <div class="viewer" id="viewer">
       <div class="corner">drag to orbit</div>
       <div class="cases" role="group" aria-label="Case design">
-        <button type="button" data-case="pebble" aria-pressed="true">Pebble</button>
+        <button type="button" data-case="pill" aria-pressed="true">Pill</button>
+        <button type="button" data-case="pebble" aria-pressed="false">Pebble</button>
         <button type="button" data-case="original" aria-pressed="false">Original</button>
       </div>
       <div class="loading" id="loading">loading model…</div>
@@ -262,24 +268,41 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
     </div>
   </section>
 
-  <section id="pebble">
-    <div class="sh"><span class="n">02</span><h2>Pebble, the second case</h2><p>same board, same parts, better grip</p></div>
-    <div class="pebble">
+  <section id="cases">
+    <div class="sh"><span class="n">02</span><h2>Three cases, one board</h2><p>same PCB, LCD and battery in each</p></div>
+    <div class="pebble" id="pill">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="images/pill-exploded.webp">
+        <img src="images/pill-explode.webp" alt="The Pill case coming apart into buttons, front shell with its silver band, LCD, board, battery, back shell and screws, then closing and turning over" width="840" height="560" loading="lazy">
+      </picture>
+      <div>
+        <h3 class="case-name">Pill <small>newest · 202 × 80 mm</small></h3>
+        <ul>
+          <li><b>PSP-style outline</b>Elliptical ends and a flat back, 18.8 mm thin.</li>
+          <li><b>Silver band</b>Runs round the whole edge. The L and R triggers are slices of it at the top corners.</li>
+          <li><b>Legends on the face</b>A/B/X/Y and SEL/START/MENU are silver inlays, so the caps stay plain.</li>
+        </ul>
+        <a class="btn primary" href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure/pill">Print the Pill</a>
+      </div>
+    </div>
+    <div class="pebble" id="pebble">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="images/pebble-exploded.webp">
         <img src="images/pebble-explode.webp" alt="The Pebble case coming apart into buttons, front shell, LCD, board, battery, back shell and screws, then turning to show its rear grips" width="840" height="560" loading="lazy">
       </picture>
       <div>
+        <h3 class="case-name">Pebble <small>186 × 85 mm</small></h3>
         <ul>
           <li><b>Rear grips</b>Two ribbed horns on the back shell fill your palms.</li>
           <li><b>Two-tone by design</b>White front, black back. The legends and screen surround are inlaid, so they can't rub off.</li>
           <li><b>Separate D-pad keys</b>Four PSP-style keys, each on its own switch.</li>
-          <li><b>Braced board</b>Ribs on the side walls hold the PCB edges, so it doesn't flex under the buttons.</li>
-          <li><b>Drop-in</b>Takes the same board, LCD and battery as the original case.</li>
         </ul>
         <a class="btn primary" href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure/pebble">Print the Pebble</a>
       </div>
     </div>
+    <p class="cases-note">Both share the braced board mount (ribs under the PCB edges), the trigger mechanism of the
+      <a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure">original case</a>, which is printed and in use, and a fit check against the board model.
+      Switch between all three in the 3D viewer at the top.</p>
   </section>
 
   <section id="hardware">
@@ -297,7 +320,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
       <div class="step"><h3>Order the board</h3><p>Upload the Gerber zip, BOM and positions to JLCPCB. 4 layers, JLC04161H-7628.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/hardware/production">hardware/production →</a></div>
       <div class="step"><h3>Finish assembly</h3><p>Fit the SoC and the hand-placed parts, then the LCD, battery and speaker.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/blob/main/docs/BUILD.md#2-assemble-the-board">assembly notes →</a></div>
       <div class="step"><h3>Flash the card</h3><p>Build the kernel, menu and launcher in Docker and write the card image to microSD.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/firmware">firmware →</a></div>
-      <div class="step"><h3>Print the case</h3><p>Pick a case, Pebble or the original, and print it in PETG. Both have ready two-colour plates.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure">enclosure →</a></div>
+      <div class="step"><h3>Print the case</h3><p>Pick a case, Pill, Pebble or the original, and print it in PETG. All three have ready two-colour plates.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/tree/main/enclosure">enclosure →</a></div>
       <div class="step"><h3>Close it up</h3><p>Heat-set inserts, filament trigger pins, four M2 screws.</p><a href="https://github.com/kami4ka/F1GameStation-Handheld/blob/main/docs/BUILD.md#5-final-assembly">final assembly →</a></div>
     </div>
   </section>
@@ -309,6 +332,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
       <tr><td>Schematic and PCB</td><td><code>hardware/kicad/</code></td><td>KiCad 10</td></tr>
       <tr><td>Fab package</td><td><code>hardware/production/</code></td><td>Gerber zip, BOM (LCSC), positions, schematic PDF, iBOM</td></tr>
       <tr><td>Board 3D model</td><td><code>hardware/3d/</code></td><td>STEP</td></tr>
+      <tr><td>Pill case</td><td><code>enclosure/pill/</code></td><td>two-colour 3MF plates, STL, parametric Python</td></tr>
       <tr><td>Pebble case</td><td><code>enclosure/pebble/</code></td><td>two-colour 3MF plates, STL, parametric Python</td></tr>
       <tr><td>Original case, print-ready</td><td><code>enclosure/print/</code></td><td>STL, 3MF, two-colour cap plate</td></tr>
       <tr><td>Original case, editable</td><td><code>enclosure/source/</code></td><td>Fusion .f3d, STEP, parametric Python</td></tr>
@@ -325,6 +349,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; }
       <figure><img src="images/board-test-pattern.jpg" alt="Board with LCD test pattern" loading="lazy"><figcaption>Bring-up: LCD test pattern over FEL</figcaption></figure>
       <figure><img src="images/launcher-shelf.png" alt="Cover-flow launcher" loading="lazy"><figcaption>Cover-flow launcher (emulator, test art)</figcaption></figure>
       <figure><img src="images/launcher-menu.png" alt="Launcher quick menu" loading="lazy"><figcaption>Quick menu: screen modes, volume, brightness</figcaption></figure>
+      <figure><img src="images/pill-hero.webp" alt="Pill case render" loading="lazy"><figcaption>Pill case, render</figcaption></figure>
       <figure><img src="images/pebble-hero.webp" alt="Pebble case render" loading="lazy"><figcaption>Pebble case, render</figcaption></figure>
       <figure><img src="images/enclosure-iso.png" alt="Original case render" loading="lazy"><figcaption>Original case, Fusion render</figcaption></figure>
     </div>
@@ -394,9 +419,10 @@ function resize() {
 }
 new ResizeObserver(resize).observe(box); resize();
 
-// Two cases share one board: f1gs.glb has the board and the original case, pebble.glb the Pebble case only.
-const cases = { original: [], pebble: [] };
-let current = 'pebble';
+// Three cases share one board: f1gs.glb has the board and the original case, pill.glb and pebble.glb
+// only their own case parts.
+const cases = { original: [], pebble: [], pill: [] };
+let current = 'pill';
 const ui = id => document.getElementById(id);
 // three.js turns spaces in node names into underscores; an offset is metres along y, or [x, y, z]
 async function offsetsFrom(url) {
@@ -430,7 +456,7 @@ async function loadModel(url, offsetsUrl, which) {
     if (o.name === 'PCBA' || o.parent?.name === 'PCBA') {
       o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .15 });
     } else {
-      o.material = new THREE.MeshStandardMaterial({ roughness: which === 'pebble' ? .5 : .7, metalness: 0, vertexColors: !!o.geometry.attributes.color });
+      o.material = new THREE.MeshStandardMaterial({ roughness: which === 'original' ? .7 : .5, metalness: 0, vertexColors: !!o.geometry.attributes.color });
       cases[which].push({ obj: o, base: o.position.clone(), d: offsets[o.name] ?? offsets[o.parent?.name] ?? [0, 0, 0] });
     }
   });
@@ -441,6 +467,7 @@ async function loadModel(url, offsetsUrl, which) {
 Promise.all([
   loadModel('models/f1gs.glb?v=2', 'models/explode.json', 'original').then(addScreen),
   loadModel('models/pebble.glb?v=1', 'models/pebble-explode.json', 'pebble'),
+  loadModel('models/pill.glb?v=1', 'models/pill-explode.json', 'pill'),
 ]).then(() => ui('loading').remove(), () => { ui('loading').textContent = 'model failed to load'; });
 
 // The LCD isn't in the board model: add the module (106 x 67 x 3 mm, 1 mm above the PCB,

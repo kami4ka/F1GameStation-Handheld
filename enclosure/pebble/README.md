@@ -59,7 +59,7 @@ still don't bottom out, so get those if you are buying screws.
 `source/pebble.py` is the design. The sizes are in the `P` table at the top.
 
 ```sh
-pip install numpy scipy scikit-image shapely manifold3d trimesh fonttools networkx rtree
+pip install numpy scipy scikit-image shapely "manifold3d<4" trimesh fonttools networkx rtree
 python enclosure/pebble/source/pebble.py       # parts -> enclosure/pebble/build
 python enclosure/pebble/source/make_3mf.py     # plates and STLs -> enclosure/pebble/print
 ```
