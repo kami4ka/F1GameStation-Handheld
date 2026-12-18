@@ -322,17 +322,18 @@ def build():
         s = rrect(cx, cz, w, h, h / 2 - 1e-3)
         return prism(s, -y1, -y0).rotate((90, 0, 0))     # (x, y, z) -> (x, -z, y)
     cuts.append(stadium_y(0, uz, uw, uh, yb - 2, yb + wall + 2))
+    # the skin's inner face is a meshed surface, so a hole that runs out through it leaves a stepped rim
+    # you can see through the opening: relieve it from 0.9 mm deep (the wall is 1.05 mm where the front shell's lip sits), so the visible end is a clean ledge
+    cuts.append(stadium_y(0, uz, uw + 1.6, uh + 1.6, yb + 0.9, yb + wall + 2))
     ch_ = G['usb_chamfer']
-    lead = []
-    for k in range(8):
-        o = ch_ * (1 - k / 8)
-        y0 = yb + ch_ * k / 8 - 0.3 * (k == 0)
-        lead.append(stadium_y(0, uz, uw + 2 * o, uh + 2 * o, y0 - 0.01, yb + ch_ * (k + 1) / 8))
-    cuts.append(U(lead))
+    # 45 degree lead-in as one smooth frustum (a stack of steps showed up as a serrated rim)
+    cuts.append((stadium_y(0, uz, uw + 2 * ch_ + 0.6, uh + 2 * ch_ + 0.6, yb - 0.3, yb - 0.29)
+                 + stadium_y(0, uz, uw, uh, yb + ch_, yb + ch_ + 0.01)).hull())
     tw, th = G['tf']
     ytf = wall_y(TF_X)
     tf_z = -1.6 - 1.85 / 2
     cuts.append(prism(box(TF_X - tw / 2, ytf - 2, TF_X + tw / 2, ytf + wall + 2), tf_z - th / 2, tf_z + th / 2))
+    cuts.append(prism(box(TF_X - tw / 2 - 0.8, ytf + 0.9, TF_X + tw / 2 + 0.8, ytf + wall + 2), tf_z - th / 2 - 0.8, tf_z + th / 2 + 0.8))
     pw, ph = G['pwr']
     cuts.append(prism(box(cw / 2 - wall - 1, G['pwr_y'] - pw / 2, cw / 2 + 1, G['pwr_y'] + pw / 2), 1.65 - ph / 2, 1.65 + ph / 2))
     # ---- back: screw counterbores, FEL/reset pinholes
