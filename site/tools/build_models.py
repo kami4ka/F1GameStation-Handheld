@@ -18,7 +18,7 @@ usage:
 
 --case writes site/models/<case>.glb and <case>-explode.json: that case's parts only, the viewer puts
 them around the board from f1gs.glb. Needs trimesh, numpy, scipy, networkx and, for --case, manifold3d (3.x). The KiCad GLB is in metres, Y-up, with the board
-front facing +Y and the board top at Y = 0, which is also where the
+front facing +Y and the board's back face at Y = 0; pcba() moves its front face to 0, which is where the
 enclosure puts the PCB top (Z = 0).
 """
 import os
@@ -92,10 +92,13 @@ def pcba(path):
         m = trimesh.Trimesh(m.vertices, m.faces, process=False)
         m.visual = trimesh.visual.ColorVisuals(m, face_colors=col)
         parts.append(m)
+    # KiCad puts the board's back face at Y = 0, so its front is at +1.6 mm; the cases are drawn with the
+    # board front at 0: take the top of the board-wide faces (board body, mask) down to 0
+    top = max(m.bounds[1][1] for m in parts if m.extents[0] > 0.15)
     board = trimesh.util.concatenate(parts)
     lo, hi = board.bounds
     centre = (lo + hi) / 2
-    board.apply_translation([-centre[0], 0, -centre[2]])
+    board.apply_translation([-centre[0], -top, -centre[2]])
     return board
 
 

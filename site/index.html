@@ -465,7 +465,7 @@ async function loadModel(url, offsetsUrl, which) {
 }
 
 Promise.all([
-  loadModel('models/f1gs.glb?v=2', 'models/explode.json', 'original').then(addScreen),
+  loadModel('models/f1gs.glb?v=3', 'models/explode.json', 'original').then(addScreen),
   loadModel('models/pebble.glb?v=1', 'models/pebble-explode.json', 'pebble'),
   loadModel('models/pill.glb?v=1', 'models/pill-explode.json', 'pill'),
 ]).then(() => ui('loading').remove(), () => { ui('loading').textContent = 'model failed to load'; });
